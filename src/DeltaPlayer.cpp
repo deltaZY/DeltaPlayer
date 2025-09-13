@@ -8,6 +8,7 @@ public:
 class MyFrame : public wxFrame {
 public:
     MyFrame(const wxString& title);
+    void Quit(wxCommandEvent & event);
 };
 
 IMPLEMENT_APP(MyApp)
@@ -26,4 +27,12 @@ MyFrame::MyFrame(const wxString& title) : wxFrame(NULL, wxID_ANY, title, wxDefau
     wxIcon icon;
     icon.LoadFile(wxT("IMG/delta.xpm"));
     SetIcon(icon);
+
+    wxButton *button = new wxButton(panel, wxID_EXIT, wxT("QUIT"), wxPoint(100, 100));
+    Connect(wxID_EXIT, wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler(MyFrame::Quit));
+    button->SetFocus();
+}
+
+void MyFrame::Quit(wxCommandEvent & WXUNUSED(event)) {
+    Close(true);
 }
