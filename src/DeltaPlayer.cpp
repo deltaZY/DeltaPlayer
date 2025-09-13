@@ -16,6 +16,8 @@ public:
 private:
     wxStaticText *text; //文本变量
     bool textChange = false; //判断文本是否修改的变量
+    wxMenuBar *menubar; //菜单
+    wxMenu *file; //菜单其中一个项
 };
 
 IMPLEMENT_APP(MyApp)
@@ -45,13 +47,21 @@ MyFrame::MyFrame(const wxString& title) : wxFrame(NULL, wxID_ANY, title, wxDefau
     SetIcon(icon);
 
     //退出按钮
-    wxButton *button = new wxButton(panel, wxID_ANY, wxT("QUIT"), wxPoint(0, 0));
+    wxButton *button = new wxButton(panel, wxID_ANY, wxT("QUIT"), wxPoint(0, 80));
     button->Bind(wxEVT_BUTTON, &MyFrame::Quit, this);
     button->SetFocus();
 
     //文本改变按钮
-    wxButton *button1 = new wxButton(panel, wxID_ANY, wxT("修改文本"), wxPoint(0, 40));
+    wxButton *button1 = new wxButton(panel, wxID_ANY, wxT("修改文本"), wxPoint(0, 120));
     button1->Bind(wxEVT_BUTTON, &MyFrame::changText, this);
+
+    //菜单
+    menubar = new wxMenuBar;
+    file = new wxMenu;
+    file->Append(wxID_EXIT, wxT("&QUIT"));
+    file->Bind(wxEVT_MENU, &MyFrame::Quit, this);
+    menubar->Append(file, wxT("&FILE"));
+    SetMenuBar(menubar);
 }
 
 void MyFrame::Quit(wxCommandEvent & WXUNUSED(event)) {
