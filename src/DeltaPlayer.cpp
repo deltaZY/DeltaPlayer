@@ -15,13 +15,14 @@ public:
     void changText(wxCommandEvent & event); //改变文本
 private:
     wxStaticText *text; //文本变量
+    bool textChange = false; //判断文本是否修改的变量
 };
 
 IMPLEMENT_APP(MyApp)
 
 bool MyApp::OnInit(){
 
-    MyFrame *frame = new MyFrame("Hello, World!");
+    MyFrame *frame = new MyFrame("DeltaPlayer");
     frame->Show(true);
     return true;
 }
@@ -58,7 +59,12 @@ void MyFrame::Quit(wxCommandEvent & WXUNUSED(event)) {
 }
 
 void MyFrame::changText(wxCommandEvent & WXUNUSED(event)) {
-    //FromUTF8 将文本转换为UTF-8
-    text->SetLabel(wxString::FromUTF8("文本已修改"));
-    text->Refresh();
+    if (!textChange) {
+        //FromUTF8 将文本转换为UTF-8
+        text->SetLabel(wxString::FromUTF8("文本已修改"));
+        textChange = !textChange;
+    } else {
+        text->SetLabel(wxString::FromUTF8("未修改文本"));
+        textChange = !textChange;
+    }
 }
